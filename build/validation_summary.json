@@ -2,9 +2,9 @@
   "conforms": false,
   "text_report": "build/validation_report.txt",
   "rdf_report": "build/validation_report.ttl",
-  "top_level_result_count": 599,
-  "leaf_result_count": 739,
-  "independent_issue_count": 4,
+  "top_level_result_count": 471,
+  "leaf_result_count": 637,
+  "independent_issue_count": 3,
   "independent_issues_json": "build/independent_issues.json",
   "independent_issues_text": "build/independent_issues.txt"
 }

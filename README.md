@@ -84,6 +84,8 @@ The repository is organised as follows:
 │   ├── validation_report.ttl
 │   ├── validation_report.txt
 │   └── validation_summary.json
+├── input/                          # local graph files for offline validation
+│   └── merged_graph_output_new_line_norm.ttl
 ├── src/
 │   └── isolated_chad_kg_validation/
 │       ├── __init__.py
@@ -94,6 +96,10 @@ The repository is organised as follows:
 │       ├── report_analysis.py
 │       ├── validator.py
 │       └── resources/
+│           └── chad_ap_aliases.json
+│       └── fuseki_queries/
+│           ├── README.md
+│           └── test_queries_targeted.py
 ├── tests/
 │   ├── test_extractor.py
 │   ├── test_report_analysis.py
@@ -101,4 +107,115 @@ The repository is organised as follows:
 ├── pyproject.toml
 ├── README.md
 └── uv.lock
+```
 
+---
+
+## Setup
+
+The project uses `hatchling` as build backend. Install it with `pip`:
+
+```bash
+cd /Users/ariannamorettj/Documents/GitHub/morph_kgchad_shacl_validator
+pip install -e .
+```
+
+This installs the `chadkg` CLI command and all required dependencies (`rdflib`, `pyshacl`).
+
+To verify the installation:
+
+```bash
+chadkg --help
+```
+
+---
+
+## Running the validation
+
+### Against the local graph (recommended for development)
+
+Place the latest TTL graph in the `input/` folder, then run:
+
+```bash
+cd /Users/ariannamorettj/Documents/GitHub/morph_kgchad_shacl_validator
+
+chadkg validate \
+  --data-source input/merged_graph_output_new_line_norm.ttl \
+  --text-report build/validation_report.txt \
+  --rdf-report build/validation_report.ttl \
+  --summary-json build/validation_summary.json \
+  --independent-issues-json build/independent_issues.json \
+  --independent-issues-text build/independent_issues.txt
+```
+
+### Against the public graph (latest GitHub version)
+
+Omit `--data-source` to use the default public URL:
+
+```bash
+chadkg validate \
+  --text-report build/validation_report.txt \
+  --rdf-report build/validation_report.ttl \
+  --summary-json build/validation_summary.json \
+  --independent-issues-json build/independent_issues.json \
+  --independent-issues-text build/independent_issues.txt
+```
+
+### Output files
+
+All outputs are written to the `build/` folder:
+
+| File | Description |
+|---|---|
+| `validation_report.txt` | Full human-readable SHACL report |
+| `validation_report.ttl` | Full SHACL report in RDF format |
+| `validation_summary.json` | Summary with conformance status and result counts |
+| `independent_issues.json` | Deduplicated issue families in JSON |
+| `independent_issues.txt` | Deduplicated issue families in plain text |
+
+The most useful file for analysis is `independent_issues.txt`.
+
+---
+
+## Running the SPARQL query tests (Fuseki)
+
+A separate test script is available at `src/isolated_chad_kg_validation/fuseki_queries/test_queries_targeted.py`. It tests all 18 SPARQL queries defined in `ENG.json` and `ENG_VR.json` against a local Fuseki endpoint.
+
+### 1. Install Fuseki
+
+```bash
+brew install fuseki
+```
+
+Or download from [https://jena.apache.org/download/](https://jena.apache.org/download/).
+
+### 2. Download CHAD-AP TTL
+
+```bash
+curl -L https://raw.githubusercontent.com/dharc-org/chad-ap/main/docs/current/chad-ap.ttl \
+     -o ~/Downloads/chad-ap.ttl
+```
+
+### 3. Start Fuseki with both files
+
+Fuseki must load **both** the CHAD-KG graph and CHAD-AP together in the same dataset. Some queries (ENG-02, ENG-03) rely on `rdfs:label` values defined in CHAD-AP.
+
+```bash
+fuseki-server \
+  --file=/Users/ariannamorettj/Documents/GitHub/morph_kgchad_shacl_validator/input/merged_graph_output_new_line_norm.ttl \
+  --file=/Users/ariannamorettj/Downloads/chad-ap.ttl \
+  /chad-kg
+```
+
+Wait for: `Start Fuseki (http=3030)`
+
+### 4. Run the query tests
+
+Open a **new terminal** (keep Fuseki running in the other one):
+
+```bash
+cd /Users/ariannamorettj/Documents/GitHub/morph_kgchad_shacl_validator/src/isolated_chad_kg_validation/fuseki_queries
+python3 test_queries_targeted.py
+```
+
+See `src/isolated_chad_kg_validation/fuseki_queries/README.md` for full details on the individual queries and expected results.
