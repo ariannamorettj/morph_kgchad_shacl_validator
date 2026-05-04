@@ -1,0 +1,44 @@
+Conforms: False
+Top-level validation results: 599
+Leaf validation results: 739
+Independent issue families: 4
+
+[1] count=592 issue_id=d89b605ef2fda227
+  source_constraint_component: http://www.w3.org/ns/shacl#MaxCountConstraintComponent
+  result_path: http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content
+  source_shape: None
+  result_message: Too many values
+  result_severity: http://www.w3.org/ns/shacl#Violation
+  example:
+    focus_node: https://w3id.org/changes/4/aldrovandi/apl/pesce_chitarra/1
+    value_node: None
+
+[2] count=128 issue_id=33d9b99637c3d82e
+  source_constraint_component: http://www.w3.org/ns/shacl#MinCountConstraintComponent
+  result_path: http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span
+  source_shape: None
+  result_message: Missing required value
+  result_severity: http://www.w3.org/ns/shacl#Violation
+  example:
+    focus_node: https://w3id.org/changes/4/aldrovandi/act/vetrina_8_alto_s_1/ob00/1
+    value_node: None
+
+[3] count=11 issue_id=4ee357c803e3dce6
+  source_constraint_component: http://www.w3.org/ns/shacl#DatatypeConstraintComponent
+  result_path: http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin
+  source_shape: None
+  result_message: Incorrect datatype
+  result_severity: http://www.w3.org/ns/shacl#Violation
+  example:
+    focus_node: https://w3id.org/changes/4/aldrovandi/tsp/vetrina_1_alto_s_7/ob00/1
+    value_node: Y0-01-01
+
+[4] count=8 issue_id=9b4a392dea8e79b8
+  source_constraint_component: http://www.w3.org/ns/shacl#DatatypeConstraintComponent
+  result_path: http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end
+  source_shape: None
+  result_message: Incorrect datatype
+  result_severity: http://www.w3.org/ns/shacl#Violation
+  example:
+    focus_node: https://w3id.org/changes/4/aldrovandi/tsp/111/ob00/1
+    value_node: Y-420000000-12-31

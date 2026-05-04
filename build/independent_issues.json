@@ -1,0 +1,80 @@
+{
+  "conforms": false,
+  "top_level_result_count": 599,
+  "leaf_result_count": 739,
+  "independent_issue_count": 4,
+  "issues": [
+    {
+      "issue_id": "d89b605ef2fda227",
+      "count": 592,
+      "result_path": "http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content",
+      "source_shape": null,
+      "source_constraint_component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+      "result_message": "Too many values",
+      "result_severity": "http://www.w3.org/ns/shacl#Violation",
+      "example": {
+        "focus_node": "https://w3id.org/changes/4/aldrovandi/apl/pesce_chitarra/1",
+        "value_node": null,
+        "result_path": "http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content",
+        "source_shape": "Nc43d635970674c91907607f2c92ac4bb",
+        "source_constraint_component": "http://www.w3.org/ns/shacl#MaxCountConstraintComponent",
+        "result_message": "More than 1 values on <https://w3id.org/changes/4/aldrovandi/apl/pesce_chitarra/1>-><http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content>",
+        "result_severity": "http://www.w3.org/ns/shacl#Violation"
+      }
+    },
+    {
+      "issue_id": "33d9b99637c3d82e",
+      "count": 128,
+      "result_path": "http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span",
+      "source_shape": null,
+      "source_constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+      "result_message": "Missing required value",
+      "result_severity": "http://www.w3.org/ns/shacl#Violation",
+      "example": {
+        "focus_node": "https://w3id.org/changes/4/aldrovandi/act/vetrina_8_alto_s_1/ob00/1",
+        "value_node": null,
+        "result_path": "http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span",
+        "source_shape": "N5980ec5a37b04ee8aa64a4fbcfca7c98",
+        "source_constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+        "result_message": "Less than 1 values on <https://w3id.org/changes/4/aldrovandi/act/vetrina_8_alto_s_1/ob00/1>-><http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span>",
+        "result_severity": "http://www.w3.org/ns/shacl#Violation"
+      }
+    },
+    {
+      "issue_id": "4ee357c803e3dce6",
+      "count": 11,
+      "result_path": "http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin",
+      "source_shape": null,
+      "source_constraint_component": "http://www.w3.org/ns/shacl#DatatypeConstraintComponent",
+      "result_message": "Incorrect datatype",
+      "result_severity": "http://www.w3.org/ns/shacl#Violation",
+      "example": {
+        "focus_node": "https://w3id.org/changes/4/aldrovandi/tsp/vetrina_1_alto_s_7/ob00/1",
+        "value_node": "Y0-01-01",
+        "result_path": "http://www.cidoc-crm.org/cidoc-crm/P82a_begin_of_the_begin",
+        "source_shape": "N30d0709bb3fc44f1a58142651bc841a2",
+        "source_constraint_component": "http://www.w3.org/ns/shacl#DatatypeConstraintComponent",
+        "result_message": "Value is not Literal with datatype xsd:dateTime",
+        "result_severity": "http://www.w3.org/ns/shacl#Violation"
+      }
+    },
+    {
+      "issue_id": "9b4a392dea8e79b8",
+      "count": 8,
+      "result_path": "http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end",
+      "source_shape": null,
+      "source_constraint_component": "http://www.w3.org/ns/shacl#DatatypeConstraintComponent",
+      "result_message": "Incorrect datatype",
+      "result_severity": "http://www.w3.org/ns/shacl#Violation",
+      "example": {
+        "focus_node": "https://w3id.org/changes/4/aldrovandi/tsp/111/ob00/1",
+        "value_node": "Y-420000000-12-31",
+        "result_path": "http://www.cidoc-crm.org/cidoc-crm/P82b_end_of_the_end",
+        "source_shape": "N7d6431f4f847466ea04548625bcb3d69",
+        "source_constraint_component": "http://www.w3.org/ns/shacl#DatatypeConstraintComponent",
+        "result_message": "Value is not Literal with datatype xsd:dateTime",
+        "result_severity": "http://www.w3.org/ns/shacl#Violation"
+      }
+    }
+  ]
+}
